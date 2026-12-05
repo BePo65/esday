@@ -1936,7 +1936,6 @@ describe('timezone plugin', () => {
     it.each([
       { timestamp: '2025-02-09 11:15:09', timezone: 'America/Toronto', expected: 'EST' },
       { timestamp: '2025-07-09 11:15:09', timezone: 'America/Toronto', expected: 'EDT' },
-      { timestamp: '2025-02-09 11:15:09', timezone: 'Europe/London', expected: 'GMT' },
       { timestamp: '2025-07-09 11:15:09', timezone: 'Europe/London', expected: 'GMT+1' },
       { timestamp: '2025-02-09 11:15:09', timezone: 'Europe/Paris', expected: 'GMT+1' },
       { timestamp: '2025-07-09 11:15:09', timezone: 'Europe/Paris', expected: 'GMT+2' },
@@ -1946,10 +1945,17 @@ describe('timezone plugin', () => {
       expect(esday.tz(timestamp, timezone).format('z')).toBe(expected)
     })
 
+    it('format "2025-02-09 11:15:09" for "Europe/London" using "z"', () => {
+      // Consider differences between Chromium ('GMT+0') and FF / Webkit ('GMT')
+      const timestamp = '2025-02-09 11:15:09'
+      const timezone = 'Europe/London'
+
+      expect(esday.tz(timestamp, timezone).format('z')).toMatch(/GMT\+0|GMT/)
+    })
+
     it.each([
       { timestamp: '2025-02-09 11:15:09', timezone: 'America/Toronto', expected: 'EST' },
       { timestamp: '2025-07-09 11:15:09', timezone: 'America/Toronto', expected: 'EDT' },
-      { timestamp: '2025-02-09 11:15:09', timezone: 'Europe/London', expected: 'GMT' },
       { timestamp: '2025-07-09 11:15:09', timezone: 'Europe/London', expected: 'GMT+1' },
       { timestamp: '2025-02-09 11:15:09', timezone: 'Europe/Paris', expected: 'GMT+1' },
       { timestamp: '2025-07-09 11:15:09', timezone: 'Europe/Paris', expected: 'GMT+2' },
@@ -1957,6 +1963,14 @@ describe('timezone plugin', () => {
       { timestamp: '2025-07-09 11:15:09', timezone: 'Australia/Canberra', expected: 'GMT+10' },
     ])('format "$timestamp" for "$timezone" using "zz"', ({ timestamp, timezone, expected }) => {
       expect(esday.tz(timestamp, timezone).format('zz')).toBe(expected)
+    })
+
+    it('format "2025-02-09 11:15:09" for "Europe/London" using "zz"', () => {
+      // Consider differences between Chromium ('GMT+0') and FF / Webkit ('GMT')
+      const timestamp = '2025-02-09 11:15:09'
+      const timezone = 'Europe/London'
+
+      expect(esday.tz(timestamp, timezone).format('zz')).toMatch(/GMT\+0|GMT/)
     })
   })
 })

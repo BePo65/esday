@@ -148,7 +148,6 @@ describe('timezone plugin - with locale', () => {
   it.each([
     { timestamp: '2025-02-09 11:15:09', timezone: 'America/Toronto', expected: 'EST' },
     { timestamp: '2025-07-09 11:15:09', timezone: 'America/Toronto', expected: 'EDT' },
-    { timestamp: '2025-02-09 11:15:09', timezone: 'Europe/London', expected: 'GMT' },
     { timestamp: '2025-07-09 11:15:09', timezone: 'Europe/London', expected: 'GMT+1' },
     { timestamp: '2025-02-09 11:15:09', timezone: 'Europe/Paris', expected: 'GMT+1' },
     { timestamp: '2025-07-09 11:15:09', timezone: 'Europe/Paris', expected: 'GMT+2' },
@@ -166,10 +165,18 @@ describe('timezone plugin - with locale', () => {
     },
   )
 
+  it('format "2025-02-09 11:15:09" for "GMT" for default locale en', () => {
+    // Consider differences between Chromium ('GMT+0') and FF / Webkit ('GMT')
+    const locale = 'en'
+    esday.locale(locale)
+    moment.locale(locale)
+
+    expect(esday.tz('2025-02-09 11:15:09', 'GMT').format('z')).toMatch(/GMT\+0|GMT|UTC/)
+  })
+
   it.each([
     { timestamp: '2025-02-09 11:15:09', timezone: 'America/Toronto', expected: 'EST' },
     { timestamp: '2025-07-09 11:15:09', timezone: 'America/Toronto', expected: 'EDT' },
-    { timestamp: '2025-02-09 11:15:09', timezone: 'Europe/London', expected: 'GMT' },
     { timestamp: '2025-07-09 11:15:09', timezone: 'Europe/London', expected: 'GMT+1' },
     { timestamp: '2025-02-09 11:15:09', timezone: 'Europe/Paris', expected: 'GMT+1' },
     { timestamp: '2025-07-09 11:15:09', timezone: 'Europe/Paris', expected: 'GMT+2' },
@@ -180,6 +187,15 @@ describe('timezone plugin - with locale', () => {
     const locale = 'en'
 
     expect(esday(timestamp).locale(locale).tz(timezone).format('z')).toBe(expected)
+  })
+
+  it('format "2025-02-09 11:15:09" for "GMT" for locale en', () => {
+    // Consider differences between Chromium ('GMT+0') and FF / Webkit ('GMT')
+    const locale = 'en'
+    const timestamp = '2025-02-09 11:15:09'
+    const timezone = 'Europe/London'
+
+    expect(esday(timestamp).locale(locale).tz(timezone).format('z')).toMatch(/GMT\+0|GMT|UTC/)
   })
 })
 
