@@ -92,7 +92,7 @@
     "marked": "^18.3.0",
     "moment": "^2.31.0",
     "moment-timezone": "^0.6.6",
-    "playwright": "~1.65.1",
+    "playwright": "~1.66.1",
     "tsdown": "^0.23.7",
     "typescript": "6.0.3",
     "ultracite": "8.3.1",
