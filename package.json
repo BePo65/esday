@@ -94,7 +94,7 @@
     "moment-timezone": "^0.6.6",
     "playwright": "~1.65.1",
     "tsdown": "^0.23.7",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "ultracite": "8.3.1",
     "vite": "^8.4.0",
     "vitest": "5.1.2"
